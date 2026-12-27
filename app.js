@@ -24,6 +24,13 @@ const searchBtn = () => btn('Search', () => { location.hash = '#/search'; }, { i
 const empty = (t, p, ...a) => h('div', { class: 'empty' }, logo(84, false), h('h2', {}, t), h('p', { class: 'soft' }, p), a);
 function show(books, on, ...kids) { const old = app.querySelector('.scroll'), y = old?.scrollTop, x = old?.scrollLeft, key = location.hash.split('/').slice(0, 3).join('/'), sy = app.querySelector('.spines')?.scrollTop; app.replaceChildren(rail(books, on), h('main', { class: 'content' }, kids)); const s = app.querySelector('.scroll'); if (s && app.dataset.key === key) { s.scrollTop = y || 0; s.scrollLeft = x || 0; } app.dataset.key = key; if (sy) app.querySelector('.spines').scrollTop = sy; }
 
+// The newest screenshots, stacked like photos with the latest on top
+function stack(b) {
+  if (!b.shots.length) return null;
+  const photos = [...b.shots].reverse().map((id) => { const img = h('img', { alt: '' }); db.getImage(id).then((d) => { if (d) img.src = d; }); return img; });
+  return h('div', { class: 'stack', 'aria-label': plural(b.shotCount, 'screenshot'), role: 'img' }, photos, b.shotCount > 3 && h('em', {}, '+' + (b.shotCount - 3)));
+}
+
 async function draw() {
   if (editing() || dragged) { waiting = true; return; } waiting = false;
   const mine = ++turn, [, page = 'books', id, clip] = location.hash.split('/');
@@ -34,7 +41,7 @@ async function draw() {
   document.title = 'My books | Margin'; const total = books.reduce((a, b) => a + b.count, 0), stale = S.remind && total > 0 && Date.now() - Math.max(S.lastBackup, Math.min(...books.map((b) => b.created))) > 14 * DAY;
   show(books, 'books', head('My books', books.length ? `${plural(books.length, 'book')}, ${plural(total, 'clip')}. Saved on this computer.` : 'Saved on this computer.', books.length > 0 && searchBtn(), btn('New book', newBook, { ic: 'plus', kind: 'main' })),
     h('div', { class: 'scroll' }, stale && h('div', { class: 'banner' }, h('span', {}, S.lastBackup ? 'It has been over two weeks since your last backup.' : 'Your clips live only on this computer. Keep a backup file somewhere safe.'), btn('Export backup', backup, { kind: 'main' })),
-      books.length ? h('div', { class: 'shelf' }, books.map((b) => h('a', { class: 'book', href: '#/book/' + b.id, style: { background: `var(--b${b.color})`, color: `var(--b${b.color}-o)` } }, h('b', {}, b.name), h('span', {}, plural(b.count, 'clip'), h('small', {}, dueText(b) || ago(b.updated))), b.flags.map((f, i) => h('i', { style: { top: 24 + i * 36 + 'px', background: FLAG[f] } })))))
+      books.length ? h('div', { class: 'shelf' }, books.map((b) => h('a', { class: 'book', href: '#/book/' + b.id, style: { background: `var(--b${b.color})`, color: `var(--b${b.color}-o)` } }, h('b', {}, b.name), stack(b), h('span', {}, plural(b.count, 'clip'), h('small', {}, dueText(b) || ago(b.updated))), b.flags.map((f, i) => h('i', { style: { top: 24 + i * 36 + 'px', background: FLAG[f] } })))))
         : empty('Start with one topic', 'Make a book for something you are studying. Clips from every page land there.', btn('Make my first book', newBook, { kind: 'main' }))));
 }
 

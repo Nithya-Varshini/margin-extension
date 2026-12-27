@@ -2,10 +2,10 @@
 (() => {
   if (window.__margin) { window.__margin.refresh(); return; }
   const THEMES = {
-    light: { bar: '#2C3947', on: '#FFFFFF', card: '#FFFFFF', bg: '#E8EDF2', text: '#2C3947', soft: '#4B6478', line: '#C6D3DE', acc: '#C2A56D', onAcc: '#2C3947', note: '#3F637E', sel: '#EFE4CC', act: '#E3CB98', star: ['#C2A56D', '#2C3947'], ask: ['#4F748F', '#FFFFFF'], quote: ['#E8EDF2', '#2C3947'] },
-    dark: { bar: '#1D2731', on: '#E8EDF2', card: '#3A4A5B', bg: '#2C3947', text: '#E8EDF2', soft: '#C3D0DB', line: '#5A7086', acc: '#C2A56D', onAcc: '#1D2731', note: '#EBD5A5', sel: '#5B6E81', act: '#E3CB98', star: ['#C2A56D', '#1D2731'], ask: ['#4F748F', '#FFFFFF'], quote: ['#E8EDF2', '#1D2731'] },
-    pop: { bar: '#6420AA', on: '#FFFFFF', card: '#FFFFFF', bg: '#FFE3F1', text: '#2E0E52', soft: '#5C2A78', line: '#FF7ED4', acc: '#FF3EA5', onAcc: '#2E0E52', note: '#6420AA', sel: '#FFD6EC', act: '#FFB5DA', star: ['#FF3EA5', '#2E0E52'], ask: ['#4A1583', '#FFFFFF'], quote: ['#FF7ED4', '#2E0E52'] },
-    scrible: { bar: '#4A4A4A', on: '#FFF5F5', card: '#FFF5F5', bg: '#F7D6D0', text: '#4A4A4A', soft: '#665557', line: '#E2B4BD', acc: '#D98C9C', onAcc: '#2E2A2B', note: '#8F3A53', sel: '#F7D6D0', act: '#F7D6D0', star: ['#D98C9C', '#2E2A2B'], ask: ['#2F2F2F', '#FFFFFF'], quote: ['#E2B4BD', '#2E2A2B'] }
+    light: { bar: '#2C3947', on: '#FFFFFF', card: '#FFFFFF', bg: '#E8EDF2', text: '#2C3947', soft: '#4B6478', line: '#C6D3DE', acc: '#C2A56D', onAcc: '#2C3947', note: '#3F637E', sel: '#EFE4CC', act: '#E3CB98', star: ['#8C6A2F', '#FFFFFF'], ask: ['#8DB4D0', '#1D2731'], quote: ['#E3CB98', '#1D2731'] },
+    dark: { bar: '#1D2731', on: '#E8EDF2', card: '#3A4A5B', bg: '#2C3947', text: '#E8EDF2', soft: '#C3D0DB', line: '#5A7086', acc: '#C2A56D', onAcc: '#1D2731', note: '#EBD5A5', sel: '#5B6E81', act: '#E3CB98', star: ['#EBD5A5', '#1D2731'], ask: ['#8FC1E3', '#1D2731'], quote: ['#A07C3E', '#1D2731'] },
+    pop: { bar: '#6420AA', on: '#FFFFFF', card: '#FFFFFF', bg: '#FFE3F1', text: '#2E0E52', soft: '#5C2A78', line: '#FF7ED4', acc: '#FF3EA5', onAcc: '#2E0E52', note: '#6420AA', sel: '#FFD6EC', act: '#FFB5DA', star: ['#B5005F', '#FFFFFF'], ask: ['#A970E8', '#2E0E52'], quote: ['#2E0E52', '#FFFFFF'] },
+    scrible: { bar: '#4A4A4A', on: '#FFF5F5', card: '#FFF5F5', bg: '#F7D6D0', text: '#4A4A4A', soft: '#665557', line: '#E2B4BD', acc: '#D98C9C', onAcc: '#2E2A2B', note: '#8F3A53', sel: '#F7D6D0', act: '#F7D6D0', star: ['#8F3A53', '#FFFFFF'], ask: ['#B9735F', '#2E2A2B'], quote: ['#8A7285', '#FFFFFF'] }
   };
   const ICON = {
     star: ['M12 3l2.7 5.6 6.3.9-4.5 4.3 1 6.2-5.5-3-5.5 3 1-6.2L3 9.500l6.3-.9z'], ask: ['M9 9a3 3 0 1 1 4 2.800c-.8.4-1 1-1 2.200M12 18v.1'], quote: ['M4 12h5v5H4zM4 12c0-3 1-5 4-6M14 12h5v5h-5zM14 12c0-3 1-5 4-6'],

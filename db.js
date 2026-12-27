@@ -61,7 +61,8 @@ export const listBooks = () => read(async (s) => {
   for (const c of clips) (by[c.bookId] ??= []).push(c);
   return books.map((b) => {
     const list = by[b.id] || [];
-    return { ...b, count: list.length, pages: new Set(list.map((c) => c.pageKey).filter(Boolean)).size,
+    const shots = list.filter((c) => c.type === 'shot' && c.imageId).sort((x, y) => y.created - x.created);
+    return { ...b, count: list.length, shots: shots.slice(0, 3).map((c) => c.imageId), shotCount: shots.length, pages: new Set(list.map((c) => c.pageKey).filter(Boolean)).size,
       flags: list.sort((x, y) => y.created - x.created).map((c) => c.flag).filter(Boolean).slice(0, 5) };
   }).sort((a, b) => b.updated - a.updated);
 });
