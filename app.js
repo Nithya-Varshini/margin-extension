@@ -1,6 +1,7 @@
 import * as db from './db.js';
 import { h, icon, logo, btn, ib, S, set, onSettings, themeNow, toggle, permission, send, toast, oops, menu, dialog, field, bookDialog, plural, download } from './ui.js';
 import { clipCard, editing } from './cards.js';
+import { makePdf } from './pdf.js';
 const app = document.getElementById('app');
 const DAY = 864e5, FLAG = { star: 'var(--star)', ask: 'var(--ask)', quote: 'var(--quote)' };
 const run = (p) => Promise.resolve(p).catch(oops);
@@ -54,25 +55,26 @@ async function bookPage(books, book, focus, mine) {
   };
   const section = (s, list, title) => { const shut = s?.closed && !board, more = s && ib('more', 'Subtopic options', () => menu(more, [{ ic: 'pen', label: 'Rename', do: () => dialog('Rename subtopic', '', field('Subtopic name', { value: s.name }), 'Save', (d) => { const v = d.querySelector('input').value.trim(); return v ? db.updateSub(s.id, { name: v }) : false; }) }, { ic: 'trash', label: 'Delete subtopic', danger: true, do: async () => { try { const snap = await db.deleteSub(s.id); toast(list.length ? 'Subtopic deleted. Its clips are still in this book.' : 'Subtopic deleted', 'Undo', () => run(db.restore(snap))); } catch (e) { oops(e); } } }]));
     return h('section', { class: 'sub', id: 's-' + (s?.id || 'others') }, title && h('header', {}, s && !board && h('button', { class: 'fold', 'aria-expanded': String(!shut), 'aria-label': (shut ? 'Show ' : 'Hide ') + title, onclick: () => run(db.updateSub(s.id, { closed: !s.closed })) }, icon('down', 18)), h('h2', {}, title), h('span', { class: 'soft', style: { paddingLeft: '4px' } }, list.length), more), !shut && zone(s?.id || null, list)); };
-  // Subtopics oldest first, then everything else. "Others" gets a heading only when there is more than one subtopic.
+  // Subtopics oldest first, then everything else, headed "Others" once the book has a subtopic.
   const others = listOf(null), sections = subs.map((s) => section(s, listOf(s.id), s.name));
-  if (others.length || !subs.length || subs.length > 1 || board) sections.push(section(null, others, subs.length > 1 ? 'Others' : ''));
+  sections.push(section(null, others, subs.length ? 'Others' : ''));
   const addSub = () => dialog('New subtopic', subs.length ? 'It goes below your older subtopics.' : 'Use subtopics to group the clips in this book.', field('Subtopic name', { placeholder: 'Enzymes' }), 'Add subtopic', async (d) => { const v = d.querySelector('input').value.trim(); if (!v) return false; const s = await db.createSub(book.id, v); setTimeout(() => document.getElementById('s-' + s.id)?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' }), 150); });
   const addNote = async () => { try { const c = await db.addClip({ bookId: book.id, type: 'note' }); await draw(); const el = document.getElementById('c-' + c.id); el?.scrollIntoView({ block: 'center' }); el?.edit(); } catch (e) { oops(e); } };
-  const opts = ib('more', 'Book options', () => menu(opts, [{ ic: 'pen', label: 'Edit book', do: () => bookDialog(book, (d) => db.updateBook(book.id, d)) }, { ic: 'file', label: 'Download as a document', do: () => asDocument(book, subs, listOf) }, { ic: 'trash', label: 'Delete book', danger: true, do: async () => { try { const snap = await db.deleteBook(book.id); location.hash = '#/books'; toast(book.name + ' deleted', 'Undo', () => run(db.restore(snap).then(() => { location.hash = '#/book/' + book.id; }))); } catch (e) { oops(e); } } }]));
+  const opts = ib('more', 'Book options', () => menu(opts, [{ ic: 'pen', label: 'Edit book', do: () => bookDialog(book, (d) => db.updateBook(book.id, d)) }, { ic: 'file', label: 'Download as PDF', do: () => run(asPdf(book, subs, listOf)) }, { ic: 'trash', label: 'Delete book', danger: true, do: async () => { try { const snap = await db.deleteBook(book.id); location.hash = '#/books'; toast(book.name + ' deleted', 'Undo', () => run(db.restore(snap).then(() => { location.hash = '#/book/' + book.id; }))); } catch (e) { oops(e); } } }]));
   const view = (v, l, ic) => h('button', { 'aria-pressed': String((board ? 'board' : 'column') === v), onclick: () => set({ view: v }).then(draw) }, icon(ic, 16), l);
   const info = [clips.length ? plural(clips.length, 'clip') + (book.pages ? ' from ' + plural(book.pages, 'page') : '') : 'No clips yet', dueText(book)].filter(Boolean).join('. ');
   const scroll = h('div', { class: 'scroll' }, !clips.length && !subs.length ? empty('Go and read something', 'Select text on any page and press Save. It will show up here.', btn('Save clips to this book', () => set({ activeBook: book.id }).then(() => toast('New clips now go to ' + book.name)), { kind: 'main' }))
-    : board ? h('div', { class: 'board' }, sections) : h('div', { class: 'cols' }, h('div', { class: 'col' }, sections), subs.length > 1 && h('aside', { class: 'index', 'aria-label': 'Subtopics' }, h('b', {}, 'Subtopics'), h('span', { class: 'soft small', style: { paddingBottom: '6px' } }, 'Oldest first'), [...subs, { id: 'others', name: 'Others' }].map((s, i) => h('button', { class: i ? '' : 'on', data: { to: s.id }, onclick: () => document.getElementById('s-' + s.id).scrollIntoView({ behavior: 'smooth' }) }, h('span', {}, s.name), h('span', {}, listOf(s.id === 'others' ? null : s.id).length))))));
+    : board ? h('div', { class: 'board' }, sections) : h('div', { class: 'cols' }, h('div', { class: 'col' }, sections), subs.length > 0 && h('aside', { class: 'index', 'aria-label': 'Subtopics' }, h('b', {}, 'Subtopics'), h('span', { class: 'soft small', style: { paddingBottom: '6px' } }, 'Oldest first'), [...subs, { id: 'others', name: 'Others' }].map((s, i) => h('button', { class: i ? '' : 'on', data: { to: s.id }, onclick: () => document.getElementById('s-' + s.id).scrollIntoView({ behavior: 'smooth' }) }, h('span', {}, s.name), h('span', {}, listOf(s.id === 'others' ? null : s.id).length))))));
   show(books, book.id, head(book.name, info, subs.length > 0 && h('div', { class: 'vs', role: 'group', 'aria-label': 'View' }, view('board', 'Board', 'board'), view('column', 'One column', 'list')), searchBtn(), btn('Add note', addNote, { ic: 'pen' }), btn('New subtopic', addSub, { ic: 'plus', kind: 'main' }), opts), scroll);
   const spy = () => { const top = scroll.getBoundingClientRect().top + 60; let cur; for (const s of scroll.querySelectorAll('.sub')) if (s.getBoundingClientRect().top < top) cur = s.id.slice(2); if (scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 4 && scroll.scrollTop > 0) cur = [...scroll.querySelectorAll('.sub')].at(-1)?.id.slice(2); scroll.querySelectorAll('.index button').forEach((b) => b.classList.toggle('on', b.dataset.to === cur)); };
   if (!board) { scroll.addEventListener('scroll', spy, { passive: true }); if (scroll.scrollTop) spy(); }
   if (focus) { const c = clips.find((x) => x.id === focus), s = subs.find((x) => x.id === c?.subId); history.replaceState(null, '', '#/book/' + book.id); if (s?.closed) { await db.updateSub(s.id, { closed: false }); await draw(); } const el = document.getElementById('c-' + focus); el?.scrollIntoView({ block: 'center' }); el?.classList.add('found'); }
 }
-function asDocument(book, subs, listOf) {
-  const line = (c) => [c.type === 'text' ? c.text.split('\n').map((l) => '> ' + l).join('\n') : c.type === 'shot' ? '*Screenshot*' : '', c.note && (c.type === 'note' ? c.note : '**My note:** ' + c.note), c.url && `Source: [${(c.title || c.url).replace(/[[\]]/g, '')}](${c.url.replace(/\)/g, '%29')})`].filter(Boolean).join('\n\n');
-  const part = (t, l) => (l.length ? (t ? `## ${t}\n\n` : '') + l.map(line).join('\n\n---\n\n') + '\n\n' : ''); const all = '# ' + book.name + '\n\n' + subs.map((s) => part(s.name, listOf(s.id))).join('') + part(subs.length > 1 ? 'Others' : '', listOf(null));
-  download(book.name.replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) + '.md', all, 'text/markdown'); toast('Document saved to Downloads');
+async function asPdf(book, subs, listOf) {
+  const sections = [...subs.map((s) => ({ title: s.name, clips: listOf(s.id) })), { title: subs.length ? 'Others' : '', clips: listOf(null) }];
+  for (const s of sections) s.clips = await Promise.all(s.clips.map(async (c) => (c.type === 'shot' ? { ...c, image: await db.getImage(c.imageId) } : c)));
+  const pdf = await makePdf(book.name, sections, { handwriting: S.handwriting });
+  download((book.name.replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) || 'Margin book') + '.pdf', pdf, 'application/pdf'); toast('PDF saved to Downloads');
 }
 
 async function searchPage(books, mine) {

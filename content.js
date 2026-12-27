@@ -18,33 +18,39 @@
   button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
   button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   svg{display:block;flex:none}
-  .bar{position:absolute;display:flex;align-items:center;height:52px;padding:0 4px;border-radius:14px;background:var(--bar);color:var(--on);animation:in .14s ease-out}
-  .bar>button{height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+  .bar,.toast,.note,.menu{border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.28)}
+  .bar{position:absolute;display:flex;align-items:center;height:40px;padding:0 3px;border-radius:11px;font-size:14px;background:var(--bar);color:var(--on);animation:in .14s ease-out}
+  .bar>button{height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px}
   .bar>button:hover{background:rgba(255,255,255,.12)}
-  .bar .save{gap:9px;padding:0 14px 0 10px;font-weight:600;white-space:nowrap;max-width:280px}
+  .bar .save{gap:6px;padding:0 8px 0 6px;font-weight:600;white-space:nowrap;max-width:170px}
   .bar .save span{overflow:hidden;text-overflow:ellipsis}
-  .bar i{width:1px;height:28px;background:currentColor;opacity:.3}
-  .fl{width:42px}.fl b{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;transition:transform .12s}.fl:hover b{transform:translateY(-3px)}
-  .menu{position:absolute;width:290px;max-height:330px;overflow:auto;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--text)}
+  .bar i{width:1px;height:20px;background:currentColor;opacity:.3}
+  .fl{width:30px}.fl b{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;transition:transform .12s}.fl:hover b{transform:translateY(-2px)}
+  .menu{position:absolute;width:290px;max-height:330px;overflow:auto;padding:10px;border-radius:16px;background:var(--card);color:var(--text)}
   .menu>button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border-radius:10px;text-align:left}
   .menu>button:hover{background:var(--sel)}.menu .on{background:var(--sel)}.menu span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.menu small{font-size:14px;color:var(--soft)}
   .spine{width:14px;height:24px;border-radius:4px 2px 2px 4px;background:var(--acc);flex:none}
   form{display:flex;gap:8px;padding:6px}input{flex:1;min-width:0;height:44px;padding:0 12px;border:2px solid var(--acc);border-radius:12px;background:var(--card);color:var(--text);font:inherit}
   .btn{min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;white-space:nowrap}.main{background:var(--acc);color:var(--onAcc)}.alt{background:var(--card);color:var(--text)}
   .toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;min-height:56px;max-width:calc(100vw - 32px);padding:0 10px 0 18px;border-radius:14px;background:var(--bar);color:var(--on);animation:up .22s ease-out}
-  .toast span{padding:0 8px 0 4px}.toast button{min-height:44px;padding:0 10px;font-weight:600;color:var(--act);white-space:nowrap}
+  .toast span{padding:0 8px 0 4px}.toast span:last-child{padding-right:12px}.toast button{min-height:44px;padding:0 10px;font-weight:600;color:var(--act);white-space:nowrap}
   .edge{position:absolute;right:0;top:0}
   .flag{position:absolute;right:0;display:flex;align-items:center;gap:8px;height:38px;width:34px;padding:0 9px;border-radius:10px 0 0 10px;overflow:hidden;white-space:nowrap;font-size:15px;font-weight:600;transition:width .18s ease-out}
   .flag:hover,.flag:focus-visible,.flag.open{width:var(--w)}.flag.new{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
-  .note{position:absolute;right:20px;width:380px;max-width:calc(100vw - 40px);padding:12px;border-radius:22px;background:var(--bar);animation:in .16s ease-out}
-  .page{padding:16px 18px;border-radius:14px;background:var(--card);max-height:46vh;overflow:auto}
+  .note{position:absolute;right:20px;width:310px;max-width:calc(100vw - 40px);padding:8px;border-radius:16px;font-size:14px;background:var(--bar);animation:in .16s ease-out}
+  .page{padding:10px 12px;border-radius:10px;background:var(--card);max-height:36vh;overflow:auto}
+  .note .txt{font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+  .note .btn,.note .text{min-height:36px}.note .pick{width:36px;height:36px;border-radius:10px}.note .pick b{width:24px;height:24px}
   .txt{font-size:20px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-  textarea{display:block;width:100%;margin-top:6px;border:0;outline:0;resize:none;background:none;color:var(--note);font:400 19px/1.25 "Margin Hand",cursive;field-sizing:content;min-height:30px}
-  textarea:focus-visible{outline:0}.plain textarea{font:400 17px/1.4 "Margin Outfit",system-ui,sans-serif}textarea::placeholder{color:var(--soft);opacity:.85;font-family:"Margin Outfit",system-ui,sans-serif;font-size:16px}
-  .row{display:flex;align-items:center;gap:8px;padding-top:12px}.row .btn{flex:1}.pick{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:2px solid transparent}.pick[aria-pressed=true]{border-color:var(--acc)}.pick b{width:28px;height:28px;border-radius:8px;display:grid;place-items:center}
+  textarea{display:block;width:100%;margin-top:6px;border:0;outline:0;resize:none;background:none;color:var(--note);font:400 17px/1.25 "Margin Hand",cursive;field-sizing:content;min-height:30px}
+  textarea:focus-visible{outline:0}.plain textarea{font:400 15px/1.4 "Margin Outfit",system-ui,sans-serif}textarea::placeholder{color:var(--soft);opacity:.85;font-family:"Margin Outfit",system-ui,sans-serif;font-size:16px}
+  .row{display:flex;align-items:center;gap:6px;padding-top:8px}.row .btn{flex:1}.pick{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:2px solid transparent}.pick[aria-pressed=true]{border-color:var(--acc)}.pick b{width:28px;height:28px;border-radius:8px;display:grid;place-items:center}
   .text{color:var(--on);min-height:44px;padding:0 8px;font-weight:500}
   .gone{position:absolute;right:24px;bottom:24px;width:420px;max-width:calc(100vw - 32px);padding:24px;border-radius:22px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
   .gone h2{font-size:19px;font-weight:600;display:flex;gap:10px;align-items:center}.gone p{color:var(--soft)}.gone .btn.main{background:var(--bar);color:var(--on)}
+  .picker{position:absolute;inset:0;overflow:hidden;cursor:crosshair;touch-action:none;user-select:none}
+  .picker .box{position:absolute;width:0;height:0;outline:2px solid #C2A56D;box-shadow:0 0 0 200vmax rgba(10,16,24,.4);pointer-events:none}
+  .picker .tip{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:8px 14px;border-radius:10px;background:#1D2731;color:#fff;font-size:14px;white-space:nowrap;pointer-events:none}
   @keyframes in{from{opacity:0;transform:translateY(5px)}}@keyframes up{from{opacity:0;transform:translate(-50%,16px)}}@keyframes pop{from{transform:translateX(100%)}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}`;
 
@@ -75,7 +81,7 @@
     return r.data;
   };
   const die = () => { host.remove(); try { CSS.highlights.delete('margin-clip'); CSS.highlights.delete('margin-now'); } catch {} };
-  const fail = (e) => toast(e.message || 'That did not work. Please try again.', []);
+  const fail = (e) => toast(e.message || 'That did not work. Please try again.', [], 4000);
   const on = () => S && !S.blocked.includes(location.hostname);
 
   (async () => { // fonts are loaded as data so a site's own rules cannot block them
@@ -173,7 +179,7 @@
   const closeBar = () => { bar?.remove(); bar = null; closeMenu(); };
   const flagIcon = (f) => el('b', { style: { background: T[f][0], color: T[f][1] } }, svg(f, 15));
   function logo() {
-    const s = document.createElementNS(NS, 'svg'); for (const [k, v] of Object.entries({ width: 24, height: 24, viewBox: '0 0 64 64', fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v);
+    const s = document.createElementNS(NS, 'svg'); for (const [k, v] of Object.entries({ width: 18, height: 18, viewBox: '0 0 64 64', fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v);
     const add = (n, a) => { const x = document.createElementNS(NS, n); for (const k in a) x.setAttribute(k, a[k]); s.append(x); };
     add('rect', { width: 64, height: 64, rx: 15, fill: T.on }); add('path', { d: 'M15 36V15M15 23.5a8.5 8.5 0 0 1 17 0V36M32 23.5a8.5 8.5 0 0 1 17 0V36', stroke: T.bar, 'stroke-width': 8 }); add('path', { d: 'M13 51c6-6 13-6 19 0s13 6 19 0', stroke: T.acc, 'stroke-width': 7 });
     return s;
@@ -182,15 +188,15 @@
     closeBar(); const s = selected(); if (!s) return;
     const range = s.getRangeAt(0).cloneRange(); if (editable(range.commonAncestorContainer)) return;
     bar = el('div', { class: 'bar', role: 'toolbar', 'aria-label': 'Margin', onmousedown: (e) => e.preventDefault() },
-      el('button', { class: 'save', onclick: () => save(null) }, logo(), el('span', {}, 'Save to ' + (active?.name || 'a new book'))), el('i'),
+      el('button', { class: 'save', title: 'Save to ' + (active?.name || 'a new book'), onclick: () => save(null) }, logo(), el('span', {}, 'Save to ' + (active?.name || 'a new book'))), el('i'),
       ...['star', 'ask', 'quote'].map((f) => el('button', { class: 'fl', title: S.flagNames[f], 'aria-label': 'Save and flag: ' + S.flagNames[f], onclick: () => save(f) }, flagIcon(f))), el('i'),
-      el('button', { class: 'fl', title: 'Choose another book', 'aria-label': 'Choose another book', onclick: pickBook }, svg('down', 18)));
+      el('button', { class: 'fl', title: 'Choose another book', 'aria-label': 'Choose another book', onclick: pickBook }, svg('down', 15)));
     bar.at = range; root.append(bar); putBar();
   }
   function putBar() {
     const rs = bar.at.getClientRects(), b = rs[rs.length - 1] || bar.at.getBoundingClientRect(), left = Math.min(...[...rs].filter((x) => x.width > 1 && Math.abs(x.bottom - b.bottom) < 8).map((x) => x.left), b.left), all = bar.at.getBoundingClientRect(), w = bar.offsetWidth;
     if (all.bottom < 0 || all.top > innerHeight) { bar.style.visibility = 'hidden'; return; }
-    bar.style.visibility = ''; let y = b.bottom + 8; if (y + 60 > innerHeight) y = Math.max(8, all.top - 60);
+    bar.style.visibility = ''; let y = b.bottom + 8; if (y + 48 > innerHeight) y = Math.max(8, all.top - 48);
     bar.style.left = Math.max(8, Math.min(innerWidth - w - 16, left)) + 'px'; bar.style.top = y + 'px';
   }
   function pickBook() {
@@ -228,7 +234,7 @@
 
   // ---------- Messages
   const hideToast = () => { clearTimeout(toastTimer); toastEl?.remove(); toastEl = null; };
-  function toast(msg, acts, ms = 6000) {
+  function toast(msg, acts, ms = acts.length ? 6000 : 2000) {
     hideToast(); toastEl = el('div', { class: 'toast', role: 'status' }, svg('check', 18, T.acc), el('span', {}, msg), ...acts.map(([l, f]) => el('button', { onclick: f }, l)));
     root.append(toastEl); const go = () => { toastTimer = setTimeout(hideToast, ms); }; toastEl.addEventListener('mouseenter', () => clearTimeout(toastTimer)); toastEl.addEventListener('mouseleave', go); go();
   }
@@ -241,11 +247,11 @@
     ta.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') closeCard(); if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) done(); });
     for (const k of ['keyup', 'keypress']) ta.addEventListener(k, (e) => e.stopPropagation());
     const picks = ['star', 'ask', 'quote'].map((f) => el('button', { class: 'pick', title: S.flagNames[f], 'aria-label': S.flagNames[f], 'aria-pressed': String(flag === f), onclick: () => { flag = flag === f ? null : f; picks.forEach((p, i) => p.setAttribute('aria-pressed', String(['star', 'ask', 'quote'][i] === flag))); } }, flagIcon(f)));
-    const done = async () => { try { await send('patch', { id: clip.id, note: ta.value.trim(), flag }); clip.note = ta.value.trim(); clip.flag = flag; closeCard(); sig = ''; mark(); toast('Note saved', []); } catch (e) { fail(e); } };
+    const done = async () => { const me = card; try { await send('patch', { id: clip.id, note: ta.value.trim(), flag }); clip.note = ta.value.trim(); clip.flag = flag; if (card === me) closeCard(); sig = ''; mark(); toast('Note saved', []); } catch (e) { fail(e); } };
     card = el('div', { class: 'note', role: 'dialog', 'aria-label': 'Clip' }, el('div', { class: 'page', onclick: () => ta.focus() }, el('p', { class: 'txt' }, clip.text.length > 600 ? clip.text.slice(0, 600) + '...' : clip.text), ta),
       el('div', { class: 'row' }, ...picks, el('button', { class: 'text', style: { marginLeft: 'auto' }, onclick: () => send('openApp', { hash: `#/book/${clip.bookId}/${clip.id}` }).catch(fail) }, 'Open book')),
       el('div', { class: 'row' }, el('button', { class: 'btn main', onclick: done }, 'Save note'), el('button', { class: 'btn alt', onclick: closeCard }, 'Cancel')));
-    card.clip = clip; root.append(card); putCard(); ta.focus({ preventScroll: true });
+    card.clip = clip; card.leave = () => (ta.value.trim() !== (clip.note || '') || flag !== clip.flag ? done() : closeCard()); root.append(card); putCard(); ta.focus({ preventScroll: true });
   }
   function putCard() { const r = ranges.get(card.clip.id)?.getBoundingClientRect(), h = card.offsetHeight, y = r ? r.top + 40 : innerHeight - h - 24; card.style.top = Math.max(12, Math.min(innerHeight - h - 12, y)) + 'px'; }
 
@@ -266,13 +272,46 @@
     toast('You saved this on ' + date, [back], 9000);
   }
 
+  // ---------- Choosing the part of the page to capture
+  let picker = null; // ends the current choice
+  function pick(reply) {
+    picker?.(null); closeBar(); closeCard(); hideToast();
+    const box = el('div', { class: 'box' }), layer = el('div', { class: 'picker' }, box, el('div', { class: 'tip' }, 'Click a section, or drag a box. Esc cancels.'));
+    let start = null, rect = null;
+    const within = (l, t, r, b) => { const x = Math.max(0, l), y = Math.max(0, t); return { x, y, w: Math.min(innerWidth, r) - x, h: Math.min(innerHeight, b) - y }; };
+    const show = (r) => { rect = r; Object.assign(box.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); };
+    const hover = (e) => {
+      layer.style.pointerEvents = 'none'; const under = document.elementFromPoint(e.clientX, e.clientY); layer.style.pointerEvents = '';
+      if (under) { const b = under.getBoundingClientRect(); show(within(b.left, b.top, b.right, b.bottom)); }
+    };
+    layer.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; e.preventDefault(); layer.setPointerCapture(e.pointerId); hover(e); start = { x: e.clientX, y: e.clientY, dragged: false }; });
+    layer.addEventListener('pointermove', (e) => {
+      if (!start) return hover(e);
+      if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) start.dragged = true;
+      if (start.dragged) show(within(Math.min(start.x, e.clientX), Math.min(start.y, e.clientY), Math.max(start.x, e.clientX), Math.max(start.y, e.clientY)));
+    });
+    layer.addEventListener('pointerup', () => { if (!start) return; start = null; if (rect && rect.w >= 8 && rect.h >= 8) picker(rect); });
+    layer.addEventListener('contextmenu', (e) => { e.preventDefault(); picker(null); });
+    for (const k of ['mousedown', 'mouseup', 'click', 'pointerdown', 'pointerup']) layer.addEventListener(k, (e) => e.stopPropagation());
+    picker = (r) => {
+      picker = null; layer.remove();
+      if (!r) return reply({});
+      host.style.display = 'none'; try { CSS.highlights.delete('margin-clip'); } catch {} // keep Margin out of the picture
+      requestAnimationFrame(() => requestAnimationFrame(() => reply({ rect: r, viewWidth: innerWidth, scrollY })));
+    };
+    root.append(layer);
+  }
+
   // ---------- Listening
   let timer;
   const inside = (e) => e.composedPath().includes(host);
-  addEventListener('mousedown', (e) => { if (!inside(e)) { closeBar(); if (card && !card.querySelector('textarea').value.trim()) closeCard(); } }, true);
-  addEventListener('mouseup', (e) => { if (!inside(e)) { clearTimeout(timer); timer = setTimeout(picked, 10); } }, true);
+  // A click can leave the old text selected, so only a changed selection brings the Save bar back
+  const selKey = () => { const s = getSelection(); return s && !s.isCollapsed ? [s.anchorNode, s.anchorOffset, s.focusNode, s.focusOffset] : []; };
+  let before = [];
+  addEventListener('mousedown', (e) => { if (inside(e)) return; before = selKey(); closeBar(); hideToast(); card?.leave(); }, true);
+  addEventListener('mouseup', (e) => { if (inside(e)) return; clearTimeout(timer); timer = setTimeout(() => { const now = selKey(); if (!now.length || now.some((x, i) => x !== before[i])) picked(); }, 10); }, true);
   addEventListener('keyup', (e) => { if (!inside(e) && (e.shiftKey || e.key === 'Shift' || (e.key === 'a' && (e.ctrlKey || e.metaKey)))) { clearTimeout(timer); timer = setTimeout(picked, 400); } }, true);
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeBar(); closeCard(); } else if (bar && !inside(e) && !e.shiftKey && !['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) closeBar(); }, true);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && picker) { e.preventDefault(); e.stopPropagation(); return picker(null); } if (e.key === 'Escape') { closeBar(); closeCard(); } else if (bar && !inside(e) && !e.shiftKey && !['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) closeBar(); }, true);
   function picked() {
     if (!alive()) return die(); if (!on()) return;
     const s = selected(); if (!s || editable(s.anchorNode)) return;
@@ -281,8 +320,9 @@
   }
   chrome.runtime.onMessage.addListener((m, _s, reply) => {
     if (m.type === 'saveSelection') { (ready || Promise.resolve()).then(() => save(null, true)).then((ok) => reply({ ok })); return true; }
-    if (m.type === 'hide') { host.style.display = 'none'; try { CSS.highlights.delete('margin-clip'); } catch {} requestAnimationFrame(() => requestAnimationFrame(() => reply({ ok: true }))); return true; }
-    if (m.type === 'show') { host.style.display = ''; mark(); reply({ ok: true, scrollY }); }
+    if (m.type === 'pick') { pick(reply); return true; }
+    if (m.type === 'unpick') { picker?.(null); reply({ ok: true }); }
+    if (m.type === 'show') { host.style.display = ''; mark(); reply({ ok: true }); }
   });
   chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && S) refresh(); });
   addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });

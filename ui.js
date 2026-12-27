@@ -52,7 +52,7 @@ const box = h('div', { class: 'toasts', role: 'status', 'aria-live': 'polite' })
 export function toast(msg, label, act, ic = 'check') {
   clearTimeout(tt); const close = () => box.replaceChildren();
   box.replaceChildren(h('div', { class: 'toast' }, icon(ic, 18), h('span', {}, msg), label && h('button', { onclick: () => { close(); act(); } }, label)));
-  tt = setTimeout(close, 7000);
+  tt = setTimeout(close, label ? 7000 : ic === 'close' ? 4000 : 2000);
 }
 export const oops = (e) => { console.error(e); toast(e?.message || 'That did not work. Please try again.', null, null, 'close'); };
 
@@ -83,4 +83,4 @@ export function bookDialog(book, done) {
   dialog(book ? 'Edit book' : 'New book', book ? '' : 'One topic per book works best.', [field('Book name', { name: 'name', value: book?.name || '', required: true, placeholder: 'Biology final' }), field('Exam or due date (optional)', { name: 'exam', type: 'date', value: book?.exam || '', min: book ? null : today }), h('div', { class: 'field' }, 'Cover', h('div', { class: 'swatches' }, sw))],
     book ? 'Save' : 'Create book', (d) => { const f = new FormData(d.querySelector('form')), name = f.get('name').trim(); if (!name) { d.querySelector('input').focus(); return false; } return done({ name, exam: f.get('exam'), color }); });
 }
-export function download(name, text, type) { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); }
+export function download(name, data, type) { const a = h('a', { href: URL.createObjectURL(new Blob([data], { type })), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); }

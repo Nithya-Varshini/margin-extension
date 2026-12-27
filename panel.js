@@ -3,7 +3,7 @@ import { h, icon, logo, btn, ib, S, set, onSettings, toggle, permission, send, t
 import { clipCard, editing } from './cards.js';
 const $ = (id) => document.getElementById(id), main = $('main'), foot = $('foot');
 $('head').append(h('strong', {}, logo(30), 'Margin'), ib('books', 'My books', () => send('openApp', { hash: '#/books' }).catch(oops)), ib('set', 'Settings', () => send('openApp', { hash: '#/settings' }).catch(oops)), ib('close', 'Close sidebar', () => window.close()));
-let view = 'clips', shot = null, limit = 40, turn = 0;
+let view = 'clips', shot = null, limit = 40, turn = 0, picking = null; // the tab a screenshot is being chosen on
 const go = (v) => { view = v; draw(); };
 
 async function draw() {
@@ -21,7 +21,7 @@ async function draw() {
     : h('div', { class: 'auto' }, h('div', {}, h('b', {}, 'Auto-collect'), h('span', { class: 'soft small' }, 'Save every selection without asking.')), toggle(false, 'Auto-collect', (v) => set({ autoCollect: v }).then(draw))));
   if (!clips.length) main.append(h('div', { class: 'empty' }, logo(56, false), h('h2', {}, book.name + ' is ready'), h('p', { class: 'soft' }, 'Select some text on the page and press Save.')));
   else { main.append(...clips.slice(0, limit).map((c) => clipCard(c, { settled: draw }))); if (clips.length > limit) main.append(btn('Show older clips', () => { limit += 40; draw(); })); }
-  foot.append(btn('Screenshot', capture, { ic: 'cam', kind: 'grow' }), btn('Open book', () => send('openApp', { hash: '#/book/' + book.id }).catch(oops), { kind: 'main grow' }));
+  foot.append(btn(picking ? 'Cancel screenshot' : 'Screenshot', capture, { ic: 'cam', kind: 'grow' }), btn('Open book', () => send('openApp', { hash: '#/book/' + book.id }).catch(oops), { kind: 'main grow' }));
   main.scrollTop = y;
 }
 function newBook(first) {
@@ -29,13 +29,32 @@ function newBook(first) {
     h('h2', {}, first ? 'Start your first book' : 'New book'), h('p', { class: 'soft' }, 'One topic per book works best.'), field('Book name', { name: 'n', placeholder: 'Biology final' }), h('div', { class: 'row' }, h('button', { class: 'btn main grow' }, 'Create'), !first && btn('Cancel', () => go('pick'), { kind: 'grow' })));
   main.append(f); f.querySelector('input').focus();
 }
+const activeTab = async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
+async function crop(data, rect, viewWidth) {
+  const img = new Image(); img.src = data; await img.decode();
+  const k = img.width / viewWidth, c = document.createElement('canvas'); // screen pixels per page pixel, zoom included
+  c.width = Math.max(1, Math.round(rect.w * k)); c.height = Math.max(1, Math.round(rect.h * k));
+  c.getContext('2d').drawImage(img, rect.x * k, rect.y * k, rect.w * k, rect.h * k, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.92);
+}
 async function capture() {
+  if (picking) return chrome.tabs.sendMessage(picking, { type: 'unpick' }).catch(() => { picking = null; draw(); });
   try {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    const hid = await chrome.tabs.sendMessage(tab.id, { type: 'hide' }).catch(() => null);
-    let data; try { data = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 88 }); } finally { if (hid) hid.scroll = (await chrome.tabs.sendMessage(tab.id, { type: 'show' }).catch(() => null))?.scrollY; }
-    shot = { data, url: tab.url || '', title: tab.title || '', scrollY: hid?.scroll || 0, flag: null }; go('shot');
-  } catch { toast(await permission.has() ? 'Chrome does not allow screenshots of this page' : 'Click the Margin icon on this page first'); }
+    const tab = await activeTab();
+    await chrome.scripting.insertCSS({ target: { tabId: tab.id }, files: ['content.css'] });
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
+    picking = tab.id; draw();
+    const chosen = await chrome.tabs.sendMessage(tab.id, { type: 'pick' }).catch(() => null);
+    if (!chosen?.rect) return;
+    let full;
+    try {
+      if ((await activeTab())?.id !== tab.id) return; // never capture a different tab
+      full = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' });
+    } finally { await chrome.tabs.sendMessage(tab.id, { type: 'show' }).catch(() => {}); }
+    shot = { data: await crop(full, chosen.rect, chosen.viewWidth), url: tab.url || '', title: tab.title || '', scrollY: chosen.scrollY || 0, flag: null };
+    picking = null; go('shot');
+  } catch { toast(await permission.has() ? 'Chrome does not allow screenshots of this page' : 'Click the Margin icon on this page first', null, null, 'close'); }
+  finally { if (picking) { picking = null; draw(); } }
 }
 function shotSheet(book) {
   const ta = h('textarea', { class: 'hand', rows: 1, placeholder: 'Write your note here' });

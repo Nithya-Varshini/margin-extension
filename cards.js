@@ -32,7 +32,7 @@ export function clipCard(c, ctx = {}) {
 
   function drawNote() {
     el.classList.remove('editing');
-    if (c.note) { const n = h('div', { class: 'note hand cut', tabindex: 0, role: 'button', 'aria-label': 'Your note: ' + c.note + '. Press Enter to edit.', onclick: () => edit(), onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); edit(); } } }, c.note); slot.replaceChildren(n); }
+    if (c.note) { const n = h('div', { class: 'note hand', tabindex: 0, role: 'button', 'aria-label': 'Your note: ' + c.note + '. Press Enter to edit.', onclick: () => edit(), onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); edit(); } } }, c.note); slot.replaceChildren(n); }
     else slot.replaceChildren(h('button', { class: 'addnote', onclick: () => edit() }, 'Write a note'));
   }
   function edit() {
