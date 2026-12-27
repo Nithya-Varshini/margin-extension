@@ -1,0 +1,13 @@
+body{display:flex;flex-direction:column;overflow:hidden;min-width:280px}
+header{display:flex;align-items:center;gap:2px;height:64px;padding:0 10px 0 18px;background:var(--rail);color:var(--rail-t);flex:none}header strong{flex:1;display:flex;align-items:center;gap:10px;font-size:21px;font-weight:600}
+main{flex:1;min-height:0;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}main>*{flex:none}
+footer{display:flex;gap:10px;padding:14px 18px 18px;flex:none}
+.pickbook{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 16px;border-radius:12px;background:var(--card);font-size:17px;font-weight:600;text-align:left}.pickbook span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spine{width:14px;height:26px;border-radius:4px 2px 2px 4px;flex:none}
+.books{padding:8px;border-radius:14px;background:var(--card)}.books button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border-radius:10px;text-align:left}.books button:hover,.books .on{background:var(--sel)}.books span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.auto{display:flex;align-items:center;gap:12px;padding:0 4px}.auto div{flex:1}.auto b{font-weight:600;display:block}.auto.on{padding:14px;border-radius:12px;background:var(--acc);color:var(--on-acc)}.auto.on .soft{color:inherit}.auto .off{min-height:44px;padding:0 14px;border-radius:10px;background:var(--on-acc);color:#fff;font-weight:600;font-size:15px}
+.empty{flex:1 0 auto!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px}.empty h2{font-size:21px}
+.ask{padding:16px;border-radius:14px;background:var(--card);display:flex;flex-direction:column;gap:12px}
+.sheet{display:flex;flex-direction:column;gap:14px}.sheet h2{font-size:22px}.sheet .row{display:flex;gap:10px}.preview{padding:10px;border-radius:16px;background:var(--card)}.preview img{display:block;width:100%;border-radius:8px}
+.sheet .field textarea{padding:12px 14px;border:2px solid var(--acc);border-radius:12px;background:var(--card);margin:0;min-height:50px}
+.picks{display:flex;gap:8px}.picks button{width:44px;height:44px;border-radius:12px;border:3px solid transparent;display:grid;place-items:center;background-clip:padding-box}.picks [aria-pressed=true]{outline:3px solid var(--acc)}
