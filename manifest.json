@@ -8,7 +8,8 @@
   "action": { "default_title": "Open Margin", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" } },
   "background": { "service_worker": "background.js", "type": "module" },
   "side_panel": { "default_path": "panel.html" },
-  "permissions": ["storage", "unlimitedStorage", "sidePanel", "activeTab", "scripting", "contextMenus"],
+  "permissions": ["storage", "unlimitedStorage", "sidePanel", "activeTab", "scripting", "contextMenus", "debugger"],
+  "host_permissions": ["https://margin.invalid/*"],
   "optional_host_permissions": ["<all_urls>"],
   "web_accessible_resources": [{ "resources": ["fonts/*.woff2"], "matches": ["<all_urls>"] }],
   "commands": {

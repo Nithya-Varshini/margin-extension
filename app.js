@@ -1,7 +1,7 @@
 import * as db from './db.js';
 import { h, icon, logo, btn, ib, S, set, onSettings, themeNow, toggle, permission, send, toast, oops, menu, dialog, field, bookDialog, plural, download } from './ui.js';
 import { clipCard, editing } from './cards.js';
-import { makePdf } from './pdf.js';
+import { savePdf } from './print.js';
 const app = document.getElementById('app');
 const DAY = 864e5, FLAG = { star: 'var(--star)', ask: 'var(--ask)', quote: 'var(--quote)' };
 const run = (p) => Promise.resolve(p).catch(oops);
@@ -80,8 +80,7 @@ async function bookPage(books, book, focus, mine) {
 async function asPdf(book, subs, listOf) {
   const sections = [...subs.map((s) => ({ title: s.name, clips: listOf(s.id) })), { title: subs.length ? 'Others' : '', clips: listOf(null) }];
   for (const s of sections) s.clips = await Promise.all(s.clips.map(async (c) => (c.type === 'shot' ? { ...c, image: await db.getImage(c.imageId) } : c)));
-  const pdf = await makePdf(book.name, sections, { handwriting: S.handwriting });
-  download((book.name.replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) || 'Margin book') + '.pdf', pdf, 'application/pdf'); toast('PDF saved to Downloads');
+  if (await savePdf(book, sections, { handwriting: S.handwriting })) toast('PDF saved to Downloads');
 }
 
 async function searchPage(books, mine) {

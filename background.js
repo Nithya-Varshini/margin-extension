@@ -30,6 +30,12 @@ chrome.runtime.onStartup.addListener(() => { db.setSettings({ autoCollect: false
 chrome.permissions.onAdded.addListener(() => syncScripts(true));
 chrome.permissions.onRemoved.addListener(() => syncScripts());
 
+// The mark on a PDF links to an address that does not exist. Catch it and open that book.
+chrome.tabs.onUpdated.addListener((tabId, { url }) => {
+  const id = url?.match(/^https:\/\/margin\.invalid\/book\/([\w-]+)$/)?.[1];
+  if (id) chrome.tabs.update(tabId, { url: chrome.runtime.getURL('app.html#/book/' + id) });
+});
+
 chrome.action.onClicked.addListener((tab) => {
   chrome.sidePanel.open({ windowId: tab.windowId }).catch(() => {});
   inject(tab.id);

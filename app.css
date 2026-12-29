@@ -29,3 +29,15 @@
 @media (max-width:900px){.rail{width:76px;padding-left:10px}.rail .word,.rail .spines,.themes p,.themes span{display:none}.nav,.nav.on,.themes button,.themes a{width:52px;padding:0 13px;border-radius:12px}.brand{padding-left:7px}.head,.scroll{padding-left:20px;padding-right:20px}.head h1{font-size:32px;line-height:38px}.look{flex-direction:column;overflow:auto}.look .left{width:100%;padding:32px}.look .right{padding:32px;overflow:visible}}
 @media (max-width:900px){.cols{flex-direction:column;align-items:stretch}.col{flex:none}.index{order:-1;position:static;width:auto;max-height:none;flex-direction:row;flex-wrap:wrap}.index>b,.index>span{display:none}}
 @media (max-width:600px){.tiles{grid-template-columns:1fr}.setup{padding:28px}}
+#print{display:none}
+@page{size:A4;margin:0}
+@media print{html,body{height:auto;background:#fff}body>:not(#print){display:none!important}
+#print{display:block;color:#27313B;--rail:#2C3947;--rail-t:#FFF;--logo-w:#C2A56D;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#print table{width:100%;border-collapse:collapse}#print td{padding:0 16mm}#print thead td{height:16mm}#print tfoot td{height:22mm}
+#print h1{font-size:26pt;line-height:1.2;margin-bottom:8mm}#print h2{font-size:16pt;margin:8mm 0 4mm;break-after:avoid}
+#print article{padding:4mm 0;border-bottom:1px solid #D5DDE4}#print article>*+*{margin-top:3mm}
+#print blockquote{padding-left:4mm;border-left:3px solid #C2A56D;font-size:11.5pt;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+#print img{display:block;max-width:100%;max-height:220mm;break-inside:avoid}
+#print .mine{color:#3F637E;font-size:11.5pt;white-space:pre-wrap;overflow-wrap:anywhere}#print .mine.hw{font:14pt/1.3 "Gochi Hand",cursive}
+#print .from{display:block;font-size:9pt;color:#4B6478;overflow-wrap:anywhere}
+#print .mark{position:fixed;right:16mm;bottom:9mm;display:flex;align-items:center;gap:2mm;font-size:9pt;font-weight:600;color:#1A5FB4;text-decoration:underline}}

@@ -25,6 +25,8 @@ Three separate UI surfaces share one local database:
 
 **Page access is optional.** `<all_urls>` is an optional permission. With it, `background.js` registers `content.js` on every site; without it, the script is injected through `activeTab` when the person clicks the icon, uses Alt+S or uses the context menu. `content.js` can therefore run more than once in a tab and guards itself with `window.__margin`.
 
+**PDF export.** `print.js` lays the book out and saves it with `Page.printToPDF` through `chrome.debugger` (attached only to the app's own tab, its only use of that permission), so the file has real text and images. It falls back to `print()` if attaching fails. Its mark links to `https://margin.invalid/book/<id>`, which never resolves: `background.js` catches that navigation (hence the one required host permission) and opens the book.
+
 **Finding saved text again.** A clip's `anchor` is `{ exact, prefix, suffix }` with all whitespace removed, matched against the page's flattened text nodes so small layout changes do not break it.
 
 **Data model.** A clip has type `text`, `shot` or `note`. `subId: null` means it belongs to no subtopic (shown as "Others"). Clips in a book sort by `order`, subtopics by `created`. A new clip or book field must also be added to `importAll` in `db.js`, which rebuilds each row from an allow-list, or restoring a backup drops it.
